@@ -32,4 +32,4 @@ Live migration of virtual machines that use SR-IOV vGPUs is not supported.
 [role="_additional-resources"]
 .Additional resources
 
-* link:https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html[NVIDIA GPU Operator documentation]
+* link:https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/openshift-virtualization.html[NVIDIA GPU Operator with {VirtProductName}]
