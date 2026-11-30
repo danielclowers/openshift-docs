@@ -29,6 +29,36 @@ Do not bind SR-IOV vGPU devices to the vfio-pci driver. SR-IOV vGPUs are an exce
 
 Live migration of virtual machines that use SR-IOV vGPUs is not supported.
 
+.Example `HyperConverged` custom resource with an SR-IOV vGPU device
+[source,yaml,subs="attributes+"]
+----
+apiVersion: hco.kubevirt.io/v1
+kind: HyperConverged
+metadata:
+  name: kubevirt-hyperconverged
+  namespace: {CNVNamespace}
+spec:
+  featureGates:
+    disableMDevConfiguration: true
+  virtualization:
+    permittedHostDevices:
+      pciHostDevices:
+      - externalResourceProvider: true
+        pciDeviceSelector: "0000:25:00.4"
+        resourceName: "nvidia.com/NVIDIA_A2-2Q"
+# ...
+----
+
+* `spec.featureGates.disableMDevConfiguration` disables mediated device (mdev) configuration.
+* `spec.virtualization.permittedHostDevices.pciHostDevices.externalResourceProvider` specifies that the vendor device plugin, not {VirtProductName}, allocates the virtual functions (VFs).
+* `spec.virtualization.permittedHostDevices.pciHostDevices.pciDeviceSelector` specifies the PCI address of the VF on the node. Specify the VF address, not the vendor and device ID of the physical function (PF).
+* `spec.virtualization.permittedHostDevices.pciHostDevices.resourceName` specifies the resource name that the vendor device plugin exposes.
+
+[NOTE]
+====
+The `pciDeviceSelector` value in the example is for reference only. Use the PCI address of the VF on your own node. IOMMU kernel arguments are still required for SR-IOV vGPUs.
+====
+
 [role="_additional-resources"]
 .Additional resources
 
